@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Futuristic Portfolio HTML Generator: Upload images, add captions and links, choose layouts (Grid, Slider, Masonry), get responsive HTML code with live preview. Standalone tool for freelancers.">
+    <meta name="author" content="xAI">
+    <title>Portfolio HTML Generator - Futuristic Edition</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0000000000000000" crossorigin="anonymous"></script>
+    <div class="separator" style="clear: both;"><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhgT8FAE6L4WcCzsxD0DRBGBzSrlXHla_2cIkqgbBmWqgntODZYSb1FESp2XxcaZHVWgcJj5pYQBGKx-MSIAaYJhibmTmhzhhGkHwfRCo6QitEBkzDkJke7jlOLiq3GBXD1l1X3ESrUIt0NHK5zk_sDTPnOjpjQU53AulSykrFMB1744S52pTzPWn-JEj5m/s1280/Google_AI_Studio_2025-08-22T10_24_38.881Z.png" style="display: block; padding: 1em 0; text-align: center; "><img alt="" border="0" width="400" data-original-height="896" data-original-width="1280" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhgT8FAE6L4WcCzsxD0DRBGBzSrlXHla_2cIkqgbBmWqgntODZYSb1FESp2XxcaZHVWgcJj5pYQBGKx-MSIAaYJhibmTmhzhhGkHwfRCo6QitEBkzDkJke7jlOLiq3GBXD1l1X3ESrUIt0NHK5zk_sDTPnOjpjQU53AulSykrFMB1744S52pTzPWn-JEj5m/s400/Google_AI_Studio_2025-08-22T10_24_38.881Z.png"/></a></div>
+  <style>
+        :root {
+            --bg-color: #0a0a2a;
+            --accent-color: #00ffff;
+            --text-color: #fff;
+            --shadow-color: rgba(0, 255, 255, 0.3);
+        }
+        body {
+            font-family: 'Arial', sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(to bottom, #0a0a2a, #1a1a4a);
+            color: var(--text-color);
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+        }
+        h1 {
+            text-align: center;
+            font-size: 3em;
+            text-shadow: 0 0 10px var(--accent-color), 0 0 20px var(--accent-color), 0 0 30px var(--accent-color);
+            color: var(--text-color);
+        }
+        .section {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 0 15px var(--shadow-color);
+        }
+        #image-list li {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.05);
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+            cursor: move;
+        }
+        #image-list li img { width: 100px; height: auto; margin-right: 10px; border-radius: 5px; }
+        #image-list li input { flex: 1; padding: 5px; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 3px; background: transparent; color: var(--text-color); margin-right: 10px; }
+        #image-list li button { margin-left: 10px; padding: 5px 10px; background: linear-gradient(#ff4d4d, #cc0000); color: #fff; border: none; border-radius: 3px; cursor: pointer; box-shadow: 0 0 5px #ff4d4d; }
+        #code-output { width: 100%; height: 200px; font-family: monospace; background: rgba(0, 0, 0, 0.5); color: #00ff00; border: none; resize: vertical; }
+        #copy-btn, #reset-btn { display: block; margin: 10px auto; padding: 10px 20px; color: #fff; border: none; border-radius: 5px; cursor: pointer; }
+        #copy-btn { background: linear-gradient(#4CAF50, #388E3C); box-shadow: 0 0 10px #4CAF50; }
+        #reset-btn { background: linear-gradient(#ff9800, #f57c00); box-shadow: 0 0 10px #ff9800; }
+
+        .preview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+        .preview-grid figure { margin: 0; text-align: center; background: rgba(255, 255, 255, 0.05); padding: 5px; border-radius: 5px; }
+        .preview-grid img { width: 100%; height: auto; border-radius: 5px; loading: lazy; }
+
+        .preview-masonry { column-count: 3; column-gap: 10px; }
+        .preview-masonry figure { break-inside: avoid; margin: 0 0 10px; text-align: center; background: rgba(255, 255, 255, 0.05); padding: 5px; border-radius: 5px; }
+        .preview-masonry img { width: 100%; height: auto; border-radius: 5px; loading: lazy; }
+
+        .preview-slider { position: relative; overflow: hidden; }
+        .preview-slider .slides { display: flex; transition: transform 0.5s ease; }
+        .preview-slider figure { flex: 0 0 100%; text-align: center; margin: 0; background: rgba(255, 255, 255, 0.05); padding: 5px; }
+        .preview-slider img { width: 100%; height: auto; loading: lazy; }
+        .preview-slider button { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0, 0, 0, 0.5); color: #fff; border: none; padding: 10px; cursor: pointer; box-shadow: 0 0 5px #fff; }
+        .preview-slider .prev { left: 10px; }
+        .preview-slider .next { right: 10px; }
+
+        @media (max-width: 768px) {
+            .preview-masonry { column-count: 2; }
+        }
+        @media (max-width: 480px) {
+            .preview-masonry { column-count: 1; }
+        }
+
+        .ad-container { margin: 20px 0; text-align: center; }
+        .ad-label { font-size: 0.8em; color: #aaa; margin-bottom: 5px; }
+        #options { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+        #options label { margin: 0 5px; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="ad-container">
+            <div class="ad-label">Advertisement</div>
+            <ins class="adsbygoogle"
+                 style="display:block"
+                 data-ad-client="ca-pub-0000000000000000"
+                 data-ad-slot="1234567890"
+                 data-ad-format="auto"
+                 data-full-width-responsive="true"></ins>
+            <script>
+                 (adsbygoogle = window.adsbygoogle || []).push({});
+            </script>
+        </div>
+        <h1>Portfolio HTML Generator</h1>
+        <p style="text-align: center; text-shadow: 0 0 5px #00ff00;">Upload images, add captions and links, choose layouts, and get responsive HTML code with live preview. Drag to reorder. Standalone.</p>
+    </header>
+
+    <aside class="ad-container" style="float: right; width: 160px; margin-left: 20px;">
+        <div class="ad-label">Advertisement</div>
+        <ins class="adsbygoogle"
+             style="display:inline-block;width:160px;height:600px"
+             data-ad-client="ca-pub-0000000000000000"
+             data-ad-slot="0987654321"></ins>
+        <script>
+             (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+    </aside>
+
+    <main>
+        <section id="upload-section" class="section">
+            <input type="file" id="image-upload" multiple accept="image/*" aria-label="Upload images">
+            <label for="image-upload">Upload Images</label>
+        </section>
+        
+        <ul id="image-list" class="section"></ul>
+        
+        <section id="layout-select" class="section">
+            <label for="layout">Choose Layout:</label>
+            <select id="layout" aria-label="Select layout">
+                <option value="grid">Grid</option>
+                <option value="slider">Slider</option>
+                <option value="masonry">Masonry</option>
+            </select>
+        </section>
+
+        <section id="options" class="section">
+            <label>Output as:</label>
+            <label><input type="radio" name="imageout" value="data" checked aria-label="Use Data URLs"> Data URLs</label>
+            <label><input type="radio" name="imageout" value="placeholder" aria-label="Use Placeholders"> Placeholders</label>
+            <label><input type="checkbox" id="autoplay" data-enabled="false" aria-label="Enable auto-play for slider"> Auto-play Slider (5s)</label>
+        </section>
+        
+        <div class="ad-container">
+            <div class="ad-label">Advertisement</div>
+            <ins class="adsbygoogle"
+                 style="display:block"
+                 data-ad-client="ca-pub-0000000000000000"
+                 data-ad-slot="1122334455"
+                 data-ad-format="auto"
+                 data-full-width-responsive="true"></ins>
+            <script>
+                 (adsbygoogle = window.adsbygoogle || []).push({});
+            </script>
+        </div>
+
+        <section id="preview" class="section">
+            <h2>Live Preview</h2>
+            <div id="preview-content"></div>
+        </section>
+        
+        <section id="code-output-section" class="section">
+            <textarea id="code-output" readonly aria-label="Generated HTML code"></textarea>
+            <div>
+                <button id="copy-btn">Copy Code</button>
+                <button id="reset-btn">Reset</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="ad-container">
+            <div class="ad-label">Advertisement</div>
+            <ins class="adsbygoogle"
+                 style="display:block"
+                 data-ad-client="ca-pub-0000000000000000"
+                 data-ad-slot="6677889900"
+                 data-ad-format="auto"
+                 data-full-width-responsive="true"></ins>
+            <script>
+                 (adsbygoogle = window.adsbygoogle || []).push({});
+            </script>
+        </div>
+    </footer>
+
+    <script>
+        const imageUpload = document.getElementById('image-upload');
+        const imageList = document.getElementById('image-list');
+        const layoutSelect = document.getElementById('layout');
+        const previewContent = document.getElementById('preview-content');
+        const codeOutput = document.getElementById('code-output');
+        const copyBtn = document.getElementById('copy-btn');
+        const resetBtn = document.getElementById('reset-btn');
+        const autoPlayCheckbox = document.getElementById('autoplay');
+        const imageOutRadios = document.querySelectorAll('[name="imageout"]');
+
+        let images = [];
+        let currentSlide = 0;
+        let intervalId = null;
+
+        imageUpload.addEventListener('change', (e) => {
+            const files = Array.from(e.target.files);
+            files.forEach(file => {
+                if (!file.type.startsWith('image/')) return;
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    resizeImage(event.target.result, (resizedUrl) => {
+                        images.push({ url: resizedUrl, caption: file.name.replace(/\.[^/.]+$/, ""), link: '', name: file.name });
+                        renderImageList();
+                        updatePreviewAndCode();
+                    });
+                };
+                reader.readAsDataURL(file);
+            });
+        });
+
+        function resizeImage(url, callback) {
+            const img = new Image();
+            img.onload = () => {
+                const maxWidth = 800;
+                if (img.width > maxWidth) {
+                    const canvas = document.createElement('canvas');
+                    const ratio = maxWidth / img.width;
+                    canvas.width = maxWidth;
+                    canvas.height = img.height * ratio;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    callback(canvas.toDataURL('image/jpeg', 0.8));
+                } else {
+                    callback(url);
+                }
+            };
+            img.onerror = () => callback(url);
+            img.src = url;
+        }
+
+        function renderImageList() {
+            imageList.innerHTML = '';
+            images.forEach((img, index) => {
+                const li = document.createElement('li');
+                li.draggable = true;
+                li.innerHTML = `
+                    <img src="${img.url}" alt="thumbnail">
+                    <input type="text" class="caption" value="${img.caption || ''}" placeholder="Caption">
+                    <input type="text" class="link" value="${img.link || ''}" placeholder="Link (optional)">
+                    <button>Remove</button>
+                `;
+                li.querySelector('.caption').addEventListener('input', (e) => {
+                    images[index].caption = e.target.value;
+                    updatePreviewAndCode();
+                });
+                li.querySelector('.link').addEventListener('input', (e) => {
+                    images[index].link = e.target.value;
+                    updatePreviewAndCode();
+                });
+                li.querySelector('button').addEventListener('click', () => {
+                    images.splice(index, 1);
+                    renderImageList();
+                    updatePreviewAndCode();
+                });
+                imageList.appendChild(li);
+            });
+            enableDragAndDrop();
+        }
+
+        function enableDragAndDrop() {
+            const lis = imageList.querySelectorAll('li');
+            lis.forEach(li => {
+                li.addEventListener('dragstart', (e) => {
+                    e.dataTransfer.setData('text/plain', Array.from(lis).indexOf(li));
+                });
+                li.addEventListener('dragover', (e) => e.preventDefault());
+                li.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    const fromIndex = e.dataTransfer.getData('text/plain');
+                    const toIndex = Array.from(lis).indexOf(li);
+                    const [moved] = images.splice(fromIndex, 1);
+                    images.splice(toIndex, 0, moved);
+                    renderImageList();
+                    updatePreviewAndCode();
+                });
+            });
+        }
+
+        function updatePreviewAndCode() {
+            if (!images.length) {
+                previewContent.innerHTML = '<p>No images uploaded.</p>';
+                codeOutput.value = '';
+                return;
+            }
+
+            const layout = layoutSelect.value;
+            const outputType = document.querySelector('[name="imageout"]:checked').value;
+            const autoPlay = autoPlayCheckbox.checked;
+            previewContent.className = `preview-${layout}`;
+            previewContent.innerHTML = '';
+            let htmlCode = layout === 'slider' ? '<div class="slider">\n  <div class="slides">\n' : `<div class="${layout}">\n`;
+
+            const fragment = document.createDocumentFragment();
+            images.forEach((img, index) => {
+                const figure = document.createElement('figure');
+                const imageElem = document.createElement('img');
+                imageElem.src = img.url;
+                imageElem.alt = img.caption || 'Image';
+                imageElem.loading = 'lazy';
+                const caption = document.createElement('figcaption');
+                caption.textContent = img.caption || 'No caption';
+                let imgWrapper = imageElem;
+                if (img.link) {
+                    const a = document.createElement('a');
+                    a.href = img.link;
+                    a.target = '_blank';
+                    a.rel = 'noopener noreferrer';
+                    a.appendChild(imageElem);
+                    imgWrapper = a;
+                }
+                figure.appendChild(imgWrapper);
+                figure.appendChild(caption);
+
+                if (layout === 'slider') {
+                    fragment.appendChild(figure);
+                } else {
+                    fragment.appendChild(figure);
+                }
+
+                const src = outputType === 'data' ? img.url : `images/${img.name}`;
+                const imgHtml = img.link ? `    <a href="${img.link}" target="_blank" rel="noopener noreferrer"><img src="${src}" alt="${img.caption || 'Image'}" loading="lazy"></a>\n` : `    <img src="${src}" alt="${img.caption || 'Image'}" loading="lazy">\n`;
+                htmlCode += layout === 'slider' ? `    <figure>\n${imgHtml}      <figcaption>${img.caption || 'No caption'}</figcaption>\n    </figure>\n` : `  <figure>\n${imgHtml}    <figcaption>${img.caption || 'No caption'}</figcaption>\n  </figure>\n`;
+            });
+
+            if (layout === 'slider') {
+                const slidesContainer = document.createElement('div');
+                slidesContainer.className = 'slides';
+                slidesContainer.appendChild(fragment);
+                previewContent.appendChild(slidesContainer);
+                htmlCode += `  </div>\n  <button class="prev">Prev</button>\n  <button class="next">Next</button>\n</div>`;
+                const prevBtn = document.createElement('button');
+                prevBtn.className = 'prev';
+                prevBtn.textContent = 'Prev';
+                const nextBtn = document.createElement('button');
+                nextBtn.className = 'next';
+                nextBtn.textContent = 'Next';
+                previewContent.appendChild(prevBtn);
+                previewContent.appendChild(nextBtn);
+                addSliderControls(previewContent, autoPlay);
+            } else {
+                previewContent.appendChild(fragment);
+                htmlCode += `</div>`;
+            }
+
+            let scriptCode = '';
+            if (layout === 'slider') {
+                scriptCode = getSliderScript(autoPlay, images.length);
+            }
+
+            const note = outputType === 'placeholder' ? '\n<!-- Replace "images/yourfile.jpg" with your actual image paths -->\n' : '';
+            const doctype = '<!DOCTYPE html>\n';
+            const head = '<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1.0">\n  <title>Portfolio</title>\n  <style>\n';
+            const css = getCSS(layout).replace('<style>\n', '').replace('</style>', '');
+            const body = '\n  </style>\n</head>\n<body>\n';
+            const footer = '\n</body>\n</html>';
+            codeOutput.value = doctype + head + css + body + htmlCode + scriptCode + footer;
+        }
+
+        function addSliderControls(container, autoPlay) {
+            clearInterval(intervalId);
+            const slides = container.querySelector('.slides');
+            if (!slides || !slides.children.length) return;
+            const prev = container.querySelector('.prev');
+            const next = container.querySelector('.next');
+            const totalSlides = slides.children.length;
+            currentSlide = Math.max(0, Math.min(currentSlide, totalSlides - 1));
+
+            function updateSlide() {
+                slides.style.transform = `translateX(-${currentSlide * 100}%)`;
+            }
+
+            prev.addEventListener('click', () => {
+                currentSlide = (currentSlide > 0) ? currentSlide - 1 : totalSlides - 1;
+                updateSlide();
+            });
+            next.addEventListener('click', () => {
+                currentSlide = (currentSlide < totalSlides - 1) ? currentSlide + 1 : 0;
+                updateSlide();
+            });
+
+            let touchStartX = 0;
+            slides.addEventListener('touchstart', e => {
+                touchStartX = e.changedTouches[0].screenX;
+                clearInterval(intervalId);
+            }, { passive: true });
+            slides.addEventListener('touchend', e => {
+                const touchEndX = e.changedTouches[0].screenX;
+                if (touchStartX - touchEndX > 50) {
+                    currentSlide = (currentSlide < totalSlides - 1) ? currentSlide + 1 : 0;
+                } else if (touchEndX - touchStartX > 50) {
+                    currentSlide = (currentSlide > 0) ? currentSlide - 1 : totalSlides - 1;
+                }
+                updateSlide();
+                if (autoPlay) startAutoPlay();
+            }, { passive: true });
+
+            if (autoPlay && totalSlides > 1) {
+                startAutoPlay();
+            }
+
+            function startAutoPlay() {
+                intervalId = setInterval(() => {
+                    currentSlide = (currentSlide < totalSlides - 1) ? currentSlide + 1 : 0;
+                    updateSlide();
+                }, 5000);
+            }
+        }
+
+        function getSliderScript(autoPlay, totalSlides) {
+            return `<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const slider = document.querySelector('.slider');
+  const slides = slider.querySelector('.slides');
+  const prev = slider.querySelector('.prev');
+  const next = slider.querySelector('.next');
+  let currentSlide = 0;
+  let intervalId;
+
+  function updateSlide() {
+    slides.style.transform = \`translateX(-\${currentSlide * 100}%)\`;
+  }
+
+  prev.addEventListener('click', () => {
+    currentSlide = (currentSlide > 0) ? currentSlide - 1 : ${totalSlides} - 1;
+    updateSlide();
+  });
+  next.addEventListener('click', () => {
+    currentSlide = (currentSlide < ${totalSlides} - 1) ? currentSlide + 1 : 0;
+    updateSlide();
+  });
+
+  let touchStartX = 0;
+  slides.addEventListener('touchstart', e => {
+    touchStartX = e.changedTouches[0].screenX;
+    clearInterval(intervalId);
+  }, { passive: true });
+  slides.addEventListener('touchend', e => {
+    const touchEndX = e.changedTouches[0].screenX;
+    if (touchStartX - touchEndX > 50) {
+      currentSlide = (currentSlide < ${totalSlides} - 1) ? currentSlide + 1 : 0;
+    } else if (touchEndX - touchStartX > 50) {
+      currentSlide = (currentSlide > 0) ? currentSlide - 1 : ${totalSlides} - 1;
+    }
+    updateSlide();
+    ${autoPlay ? 'startAutoPlay();' : ''}
+  }, { passive: true });
+
+  function startAutoPlay() {
+    intervalId = setInterval(() => {
+      currentSlide = (currentSlide < ${totalSlides} - 1) ? currentSlide + 1 : 0;
+      updateSlide();
+    }, 5000);
+  }
+  ${autoPlay && totalSlides > 1 ? 'startAutoPlay();' : ''}
+});
+</script>`;
+        }
+
+        function getCSS(layout) {
+            const css = `:root { --bg-color: #fff; --text-color: #333; --accent-color: #4CAF50; }\n` +
+                (layout === 'grid' ? `.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }\n.grid figure { margin: 0; text-align: center; background: var(--bg-color); padding: 5px; border-radius: 5px; }\n.grid img { width: 100%; height: auto; border-radius: 5px; }` :
+                layout === 'masonry' ? `.masonry { column-count: 3; column-gap: 10px; }\n.masonry figure { break-inside: avoid; margin: 0 0 10px; text-align: center; background: var(--bg-color); padding: 5px; border-radius: 5px; }\n.masonry img { width: 100%; height: auto; border-radius: 5px; }\n@media (max-width: 768px) { .masonry { column-count: 2; } }\n@media (max-width: 480px) { .masonry { column-count: 1; } }` :
+                `.slider { position: relative; overflow: hidden; background: var(--bg-color); }\n.slider .slides { display: flex; transition: transform 0.5s ease; }\n.slider figure { flex: 0 0 100%; text-align: center; margin: 0; padding: 5px; }\n.slider img { width: 100%; height: auto; }\n.slider button { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.5); color: #fff; border: none; padding: 10px; cursor: pointer; }\n.slider .prev { left: 10px; }\n.slider .next { right: 10px; }`);
+            return css;
+        }
+
+        [layoutSelect, autoPlayCheckbox, ...imageOutRadios].forEach(el => el.addEventListener('change', updatePreviewAndCode));
+        copyBtn.addEventListener('click', () => {
+            codeOutput.select();
+            document.execCommand('copy');
+            alert('Code copied to clipboard!');
+        });
+        resetBtn.addEventListener('click', () => {
+            images = [];
+            currentSlide = 0;
+            clearInterval(intervalId);
+            renderImageList();
+            updatePreviewAndCode();
+        });
+
+        updatePreviewAndCode();
+    </script>
+</body>
+</html>
